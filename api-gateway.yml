@@ -14,7 +14,14 @@ spring:
             - id: customer-service
               uri: lb://customer-service
               predicates:
-                - Path=/api/customers/**
+                - Path=/api/v1/customers/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+
+            - id: customer-admin-service
+              uri: lb://customer-service
+              predicates:
+                - Path=/api/v1/admin/customers/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
 
@@ -22,6 +29,13 @@ spring:
               uri: lb://event-service
               predicates:
                 - Path=/api/events/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+
+            - id: booking-service
+              uri: lb://booking-service
+              predicates:
+                - Path=/api/bookings/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
 

@@ -3,6 +3,12 @@ server:
   port: 8084
 
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ticketflow
+
   datasource:
     url: jdbc:postgresql://localhost:5432/ticketflow
     username: ticketflow

@@ -52,6 +52,13 @@ spring:
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
 
+            - id: ticket-service
+              uri: lb://booking-service
+              predicates:
+                - Path=/api/tickets/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+
 management:
   endpoint:
     gateway:

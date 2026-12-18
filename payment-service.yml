@@ -1,0 +1,25 @@
+﻿server:
+  port: 8085
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ticketflow
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ticketflow
+    username: ticketflow
+    password: ${TICKETFLOW_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+ticketflow:
+  payment:
+    callback-secret: ${TICKETFLOW_PAYMENT_CALLBACK_SECRET}

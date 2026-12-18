@@ -46,7 +46,7 @@ spring:
                 - AddResponseHeader=X-Served-By, api-gateway
 
             - id: payment-service
-              uri: lb://booking-service
+              uri: lb://payment-service
               predicates:
                 - Path=/api/payments/**
               filters:
